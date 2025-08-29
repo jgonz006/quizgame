@@ -1,0 +1,29 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+<h2>Question:</h2>
+<p>{{ question.question_text }}</p>
+
+<form method="post" action="{% url 'quiz-question' question.id %}">
+    {% csrf_token %}
+    {% for choice in choices %}
+        <div>
+            <input type="radio" name="choice" id="choice_{{ forloop.counter }}" value="{{ choice.id }}">
+            <label for="choice_{{ forloop.counter }}">{{ choice.choice_text }}</label>
+        </div>
+    {% endfor %}
+    <button type="submit">Submit Answer</button>
+    {% if not next_question %}
+  <form method="post" action="{% url 'quiz-question' question.id %}">
+    {% csrf_token %}
+    <button type="submit">Submit Quiz</button>
+  </form>
+{% endif %}
+</form>
+
+{% if next_question %}
+    <p>After submitting, you will see the next question.</p>
+{% else %}
+    <p>This is the last question.</p>
+{% endif %}
+{% endblock %}

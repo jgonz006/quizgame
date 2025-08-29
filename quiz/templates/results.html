@@ -1,0 +1,7 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h2>Quiz Results</h2>
+  <p>Your score: {{ score }} out of {{ total }}</p>
+  <a href="{% url 'quiz_home' %}">Back to Home</a>
+{% endblock %}

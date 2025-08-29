@@ -1,0 +1,24 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h2>Quiz Results Detail</h2>
+
+  <p>Quiz started: {{ session.started_at|date:"SHORT_DATETIME_FORMAT" }}</p>
+
+  <ul>
+    {% for answer in user_answers %}
+      <li>
+        <strong>Question:</strong> {{ answer.question.question_text }}<br>
+        <strong>Your answer:</strong> {{ answer.selected_choice.choice_text }}<br>
+        <strong>Correct answer:</strong> 
+            {% for choice in answer.question.choices.all %}
+                {% if choice.is_correct %}
+                    {{ choice.choice_text }}
+                {% endif %}
+            {% endfor %}
+      </li>
+    {% endfor %}
+  </ul>
+
+  <a href="{% url 'quiz-history' %}">Back to history</a>
+{% endblock %}

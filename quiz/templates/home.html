@@ -1,0 +1,18 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>Welcome to the Django Quiz App!</h1>
+
+  {% if user.is_authenticated %}
+    <p>Hello, {{ user.username }}!</p>
+    <p><a href="{% url 'quiz-start' %}">Start the Quiz</a></p>
+     <form action="{% url 'logout' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+                <button type="submit" style="background:none;border:none;color:#0d6efd;cursor:pointer;">Logout</button>
+                </form>
+  {% else %}
+    <p>Start by <a href="{% url 'login' %}">logging in</a> or <a href="{% url 'signup' %}">creating an account</a>.</p>
+  {% endif %}
+    <p><a href="{% url 'quiz-history' %}">View Quiz History</a></p>
+
+{% endblock %}
